@@ -1,0 +1,19 @@
+{
+  "name": "WordGlimpse",
+  "short_name": "WordGlimpse",
+  "description": "A British English word search game playable offline with daily challenges and personal word lists.",
+  "lang": "en-GB",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F6F9F2",
+  "theme_color": "#216449",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

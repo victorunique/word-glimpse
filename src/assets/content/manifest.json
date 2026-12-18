@@ -1,0 +1,309 @@
+{
+  "contentVersion": "1.0.0-c4",
+  "locale": "en-GB",
+  "licence": "Original curated British English learning content for WordGlimpse 1.0 GA.",
+  "themeCount": 50,
+  "lexemeCount": 7324,
+  "themes": [
+    {
+      "themeId": "ireland",
+      "name": "Ireland",
+      "category": "Geography & Travel",
+      "wordCount": 124
+    },
+    {
+      "themeId": "united-kingdom",
+      "name": "United Kingdom",
+      "category": "Geography & Travel",
+      "wordCount": 133
+    },
+    {
+      "themeId": "artificial-intelligence",
+      "name": "Artificial Intelligence",
+      "category": "Technology",
+      "wordCount": 146
+    },
+    {
+      "themeId": "computer-science",
+      "name": "Computer Science",
+      "category": "Technology",
+      "wordCount": 204
+    },
+    {
+      "themeId": "british-garden",
+      "name": "British Garden",
+      "category": "Nature & Home",
+      "wordCount": 243
+    },
+    {
+      "themeId": "british-baking",
+      "name": "British Baking",
+      "category": "Food & Drink",
+      "wordCount": 132
+    },
+    {
+      "themeId": "world-oceans",
+      "name": "World Oceans",
+      "category": "Animals & Nature",
+      "wordCount": 134
+    },
+    {
+      "themeId": "space-exploration",
+      "name": "Space Exploration",
+      "category": "Science & Technology",
+      "wordCount": 145
+    },
+    {
+      "themeId": "classical-music",
+      "name": "Classical Music",
+      "category": "Culture & Arts",
+      "wordCount": 161
+    },
+    {
+      "themeId": "ancient-history",
+      "name": "Ancient History",
+      "category": "History & Heritage",
+      "wordCount": 170
+    },
+    {
+      "themeId": "british-birds",
+      "name": "British Birds",
+      "category": "Animals & Nature",
+      "wordCount": 133
+    },
+    {
+      "themeId": "woodland-animals",
+      "name": "Woodland Animals",
+      "category": "Animals & Nature",
+      "wordCount": 119
+    },
+    {
+      "themeId": "weather-and-seasons",
+      "name": "Weather & Seasons",
+      "category": "Animals & Nature",
+      "wordCount": 120
+    },
+    {
+      "themeId": "world-spices",
+      "name": "World Spices",
+      "category": "Food & Drink",
+      "wordCount": 112
+    },
+    {
+      "themeId": "tea-and-coffee",
+      "name": "Tea & Coffee",
+      "category": "Food & Drink",
+      "wordCount": 115
+    },
+    {
+      "themeId": "fruits-and-berries",
+      "name": "Fruits & Berries",
+      "category": "Food & Drink",
+      "wordCount": 112
+    },
+    {
+      "themeId": "european-capitals",
+      "name": "European Capitals",
+      "category": "Geography & Travel",
+      "wordCount": 118
+    },
+    {
+      "themeId": "mountain-ranges",
+      "name": "Mountain Ranges",
+      "category": "Geography & Travel",
+      "wordCount": 119
+    },
+    {
+      "themeId": "railways-and-trains",
+      "name": "Railways & Trains",
+      "category": "Geography & Travel",
+      "wordCount": 123
+    },
+    {
+      "themeId": "renewable-energy",
+      "name": "Renewable Energy",
+      "category": "Science & Technology",
+      "wordCount": 122
+    },
+    {
+      "themeId": "human-body",
+      "name": "Human Body",
+      "category": "Health & Science",
+      "wordCount": 144
+    },
+    {
+      "themeId": "everyday-chemistry",
+      "name": "Everyday Chemistry",
+      "category": "Science & Technology",
+      "wordCount": 138
+    },
+    {
+      "themeId": "school-subjects",
+      "name": "School & Study",
+      "category": "Education",
+      "wordCount": 177
+    },
+    {
+      "themeId": "world-literature",
+      "name": "World Literature",
+      "category": "Culture & Education",
+      "wordCount": 158
+    },
+    {
+      "themeId": "cosy-home",
+      "name": "Cosy Home",
+      "category": "Home & Living",
+      "wordCount": 178
+    },
+    {
+      "themeId": "textiles-and-craft",
+      "name": "Textiles & Craft",
+      "category": "Home & Living",
+      "wordCount": 179
+    },
+    {
+      "themeId": "british-sports",
+      "name": "British Sports",
+      "category": "Sports & Outdoors",
+      "wordCount": 229
+    },
+    {
+      "themeId": "hiking-and-camping",
+      "name": "Hiking & Camping",
+      "category": "Sports & Outdoors",
+      "wordCount": 289
+    },
+    {
+      "themeId": "british-idioms",
+      "name": "British Words & Idioms",
+      "category": "English Vocabulary",
+      "wordCount": 145
+    },
+    {
+      "themeId": "seasonal-festivals",
+      "name": "Seasonal Festivals",
+      "category": "Festivals & Culture",
+      "wordCount": 150
+    },
+    {
+      "themeId": "british-trees",
+      "name": "British Trees",
+      "category": "Animals & Nature",
+      "wordCount": 114
+    },
+    {
+      "themeId": "coastal-wildlife",
+      "name": "Coastal Wildlife",
+      "category": "Animals & Nature",
+      "wordCount": 116
+    },
+    {
+      "themeId": "garden-insects",
+      "name": "Garden Insects",
+      "category": "Animals & Nature",
+      "wordCount": 114
+    },
+    {
+      "themeId": "british-cheeses",
+      "name": "British Cheeses",
+      "category": "Food & Drink",
+      "wordCount": 109
+    },
+    {
+      "themeId": "herbs-and-greens",
+      "name": "Herbs & Greens",
+      "category": "Food & Drink",
+      "wordCount": 110
+    },
+    {
+      "themeId": "world-breads",
+      "name": "World Breads",
+      "category": "Food & Drink",
+      "wordCount": 111
+    },
+    {
+      "themeId": "rivers-and-lakes",
+      "name": "Rivers & Lakes",
+      "category": "Geography & Travel",
+      "wordCount": 113
+    },
+    {
+      "themeId": "world-islands",
+      "name": "World Islands",
+      "category": "Geography & Travel",
+      "wordCount": 113
+    },
+    {
+      "themeId": "maritime-voyages",
+      "name": "Maritime Voyages",
+      "category": "Geography & Travel",
+      "wordCount": 120
+    },
+    {
+      "themeId": "robotics-and-drones",
+      "name": "Robotics & Drones",
+      "category": "Science & Tech",
+      "wordCount": 118
+    },
+    {
+      "themeId": "astronomy-and-stars",
+      "name": "Astronomy & Stars",
+      "category": "Science & Tech",
+      "wordCount": 117
+    },
+    {
+      "themeId": "geology-and-minerals",
+      "name": "Geology & Minerals",
+      "category": "Science & Tech",
+      "wordCount": 127
+    },
+    {
+      "themeId": "mathematics-terms",
+      "name": "Mathematics",
+      "category": "Education",
+      "wordCount": 146
+    },
+    {
+      "themeId": "kitchen-utensils",
+      "name": "Kitchen Utensils",
+      "category": "Home & Daily Life",
+      "wordCount": 120
+    },
+    {
+      "themeId": "garden-tools",
+      "name": "Garden Tools",
+      "category": "Home & Daily Life",
+      "wordCount": 130
+    },
+    {
+      "themeId": "water-sports",
+      "name": "Water Sports",
+      "category": "Sports & Outdoors",
+      "wordCount": 142
+    },
+    {
+      "themeId": "winter-sports",
+      "name": "Winter Sports",
+      "category": "Sports & Outdoors",
+      "wordCount": 156
+    },
+    {
+      "themeId": "theatre-and-stage",
+      "name": "Theatre & Stage",
+      "category": "Culture & Arts",
+      "wordCount": 158
+    },
+    {
+      "themeId": "medieval-castles",
+      "name": "Medieval Castles",
+      "category": "History",
+      "wordCount": 234
+    },
+    {
+      "themeId": "healthy-habits",
+      "name": "Healthy Habits",
+      "category": "Human Body & Health",
+      "wordCount": 284
+    }
+  ]
+}

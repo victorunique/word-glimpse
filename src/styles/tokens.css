@@ -1,0 +1,62 @@
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --surface-page: #f6f9f2;
+  --surface-card: #fffffb;
+  --text-primary: #153e32;
+  --text-muted: #516b60;
+  --action-bg: #216449;
+  --action-fg: #ffffff;
+  --surface-tint: #e1efdf;
+  --divider: #d7e3d8;
+  --control-border: #516b60;
+  --focus-ring: #bc6000;
+  --danger: #9a3428;
+
+  --path-1: #9cdc9c;
+  --path-2: #ffbe95;
+  --path-3: #a9d8ec;
+  --path-4: #e5b7df;
+  --path-5: #ffdc78;
+  --path-6: #a0e3c9;
+  --path-7: #ccbcee;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --surface-page: #10251f;
+  --surface-card: #19352c;
+  --text-primary: #eef7ea;
+  --text-muted: #b4cbbf;
+  --action-bg: #a9dfae;
+  --action-fg: #102a23;
+  --surface-tint: #27483b;
+  --divider: #36544a;
+  --control-border: #b4cbbf;
+  --focus-ring: #ffcc74;
+  --danger: #ffb5ab;
+
+  --path-1: #396650;
+  --path-2: #784935;
+  --path-3: #275d70;
+  --path-4: #684667;
+  --path-5: #6c572c;
+  --path-6: #245f54;
+  --path-7: #514f77;
+}
+
+:root {
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-scale: 1;
+  --radius-card: 22px;
+  --radius-control: 12px;
+}
+
+[data-text-size='large'] {
+  --font-scale: 1.125;
+}
+
+[data-text-size='extra-large'] {
+  --font-scale: 1.25;
+}
