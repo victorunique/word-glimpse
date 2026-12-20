@@ -4,7 +4,7 @@ async function dismissOnboarding(page: import('@playwright/test').Page): Promise
   await page.getByRole('button', { name: 'Start Playing' }).click();
 }
 
-test.describe('P1, P2 & P4 smoke, Garden Light tokens, and 320px Expert', () => {
+test.describe('P1, P2 & P4 smoke, Sunburst Pop single theme, and 320px Expert', () => {
   test('loads cleanly with zero console errors and zero third-party network requests', async ({
     page,
   }) => {
@@ -36,16 +36,25 @@ test.describe('P1, P2 & P4 smoke, Garden Light tokens, and 320px Expert', () => 
     expect(externalRequests).toEqual([]);
   });
 
-  test('persists Light and Dark theme across reload without flash', async ({ page }) => {
+  test('renders unified Sunburst Pop theme with hero artwork and persists Text Size across reload', async ({ page }) => {
     await page.goto('/');
     await dismissOnboarding(page);
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 
-    await page.getByRole('button', { name: /switch to dark theme/i }).click();
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(page.getByRole('button', { name: /switch to dark theme/i })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /switch to light theme/i })).toHaveCount(0);
+
+    const heroArtwork = page.getByTestId('daily-hero-artwork');
+    await expect(heroArtwork).toBeVisible();
+    const box = await heroArtwork.boundingBox();
+    expect(box?.width ?? 0).toBeGreaterThan(100);
+    expect(box?.height ?? 0).toBeGreaterThan(100);
+
+    await page.getByRole('button', { name: 'Settings' }).click();
+    await page.getByRole('button', { name: 'Large', exact: true }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-text-size', 'large');
 
     await page.reload();
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(page.locator('html')).toHaveAttribute('data-text-size', 'large');
   });
 
   test('renders 320px Expert board with internal scroll, no page overflow, and retained start cell', async ({

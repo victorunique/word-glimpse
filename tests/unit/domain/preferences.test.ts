@@ -2,26 +2,17 @@ import { describe, expect, it } from 'vitest';
 import {
   DEFAULT_PREFERENCES,
   parsePreferencesMirror,
-  resolveEffectiveTheme,
   resolveReducedMotion,
 } from '../../../src/domain/preferences/preferences';
 
 describe('preferences domain logic', () => {
-  it('defines exact default preferences matching PRD and UI-UX specs', () => {
+  it('defines exact default preferences for single unified theme', () => {
     expect(DEFAULT_PREFERENCES).toEqual({
-      appearance: 'system',
       textSize: 'standard',
       colourAssist: false,
       reducedMotion: false,
       sound: true,
     });
-  });
-
-  it('resolves effective theme from system or explicit preference', () => {
-    expect(resolveEffectiveTheme('system', false)).toBe('light');
-    expect(resolveEffectiveTheme('system', true)).toBe('dark');
-    expect(resolveEffectiveTheme('light', true)).toBe('light');
-    expect(resolveEffectiveTheme('dark', false)).toBe('dark');
   });
 
   it('activates reduced motion if either user or system prefers it', () => {
@@ -31,26 +22,23 @@ describe('preferences domain logic', () => {
     expect(resolveReducedMotion(true, true)).toBe(true);
   });
 
-  it('accepts every valid appearance and textSize literal in mirror JSON', () => {
-    for (const appearance of ['system', 'light', 'dark'] as const) {
-      for (const textSize of ['standard', 'large', 'extra-large'] as const) {
-        const parsed = parsePreferencesMirror(
-          JSON.stringify({
-            appearance,
-            textSize,
-            colourAssist: true,
-            reducedMotion: true,
-            sound: false,
-          }),
-        );
-        expect(parsed).toEqual({
-          appearance,
+  it('accepts every valid textSize literal and safely ignores legacy appearance fields', () => {
+    for (const textSize of ['standard', 'large', 'extra-large'] as const) {
+      const parsed = parsePreferencesMirror(
+        JSON.stringify({
+          appearance: 'dark',
           textSize,
           colourAssist: true,
           reducedMotion: true,
           sound: false,
-        });
-      }
+        }),
+      );
+      expect(parsed).toEqual({
+        textSize,
+        colourAssist: true,
+        reducedMotion: true,
+        sound: false,
+      });
     }
   });
 
@@ -63,7 +51,6 @@ describe('preferences domain logic', () => {
     expect(
       parsePreferencesMirror(
         JSON.stringify({
-          appearance: 'neon',
           textSize: 'huge',
           colourAssist: 'yes',
           reducedMotion: 1,

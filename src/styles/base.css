@@ -14,6 +14,9 @@
     margin: 0;
     min-height: 100dvh;
     background-color: var(--surface-page);
+    background-image:
+      radial-gradient(circle at 8% 0%, rgba(255, 184, 0, 0.12) 0%, transparent 38%),
+      radial-gradient(circle at 92% 10%, rgba(91, 75, 255, 0.09) 0%, transparent 42%);
     color: var(--text-primary);
     overflow-x: clip;
   }
@@ -22,8 +25,18 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    font-weight: 700;
-    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
   }
 
   :focus-visible {
@@ -47,16 +60,31 @@
 
 .wg-card {
   background-color: var(--surface-card);
-  border: 1px solid var(--divider);
+  border: 1.5px solid var(--divider);
   border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
 }
 
 .wg-btn-primary {
   background-color: var(--action-bg);
   color: var(--action-fg);
+  border: 1.5px solid var(--action-shadow);
   border-radius: var(--radius-control);
-  min-height: 48px;
+  box-shadow: 0 3px 0 var(--action-shadow);
+  min-height: 46px;
   font-weight: 700;
+  transition: transform 120ms ease, background-color 120ms ease, box-shadow 120ms ease;
+}
+
+.wg-btn-primary:hover:not(:disabled) {
+  background-color: var(--action-bg-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 var(--action-shadow);
+}
+
+.wg-btn-primary:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--action-shadow);
 }
 
 .wg-btn-secondary {
@@ -64,6 +92,49 @@
   color: var(--text-primary);
   border: 1.5px solid var(--control-border);
   border-radius: var(--radius-control);
+  box-shadow: 0 2px 0 var(--divider);
   min-height: 44px;
+  font-weight: 700;
+  transition: transform 120ms ease, background-color 120ms ease, border-color 120ms ease;
+}
+
+.wg-btn-secondary:hover:not(:disabled) {
+  background-color: var(--surface-tint);
+  border-color: var(--action-bg);
+}
+
+.wg-btn-secondary:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 var(--divider);
+}
+
+.wg-btn-accent {
+  background-color: var(--surface-warm);
+  color: var(--accent-amber-ink);
+  border: 1.5px solid var(--accent-amber);
+  border-radius: var(--radius-control);
+  box-shadow: 0 2px 0 rgba(255, 184, 0, 0.45);
+  min-height: 44px;
+  font-weight: 700;
+  transition: transform 120ms ease, background-color 120ms ease;
+}
+
+.wg-btn-accent:hover:not(:disabled) {
+  background-color: #ffe7b8;
+}
+
+.wg-cell-btn {
+  transition: transform 100ms ease, background-color 120ms ease;
+}
+
+.wg-cell-btn:hover {
+  background-color: rgba(91, 75, 255, 0.1);
+}
+
+.wg-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 9999px;
   font-weight: 700;
 }

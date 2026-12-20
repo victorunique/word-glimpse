@@ -1,7 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   applyRootThemeAttributes,
-  getSystemPrefersDark,
   getSystemReducedMotion,
   PREFERENCES_MIRROR_KEY,
   readPreferencesMirror,
@@ -17,7 +16,6 @@ describe('preferences mirror adapter', () => {
   it('round-trips preferences through localStorage mirror', () => {
     const custom = {
       ...DEFAULT_PREFERENCES,
-      appearance: 'dark' as const,
       textSize: 'large' as const,
       colourAssist: true,
     };
@@ -39,21 +37,19 @@ describe('preferences mirror adapter', () => {
     getSpy.mockRestore();
   });
 
-  it('applies semantic root dataset and color-scheme attributes', () => {
+  it('applies semantic root dataset attributes and fixed light color-scheme', () => {
     const res = applyRootThemeAttributes(
-      { ...DEFAULT_PREFERENCES, appearance: 'system', textSize: 'extra-large', colourAssist: true },
-      true,
+      { ...DEFAULT_PREFERENCES, textSize: 'extra-large', colourAssist: true },
       true,
     );
-    expect(res).toEqual({ effectiveTheme: 'dark', effectiveReducedMotion: true });
-    expect(document.documentElement.dataset['theme']).toBe('dark');
+    expect(res).toEqual({ effectiveReducedMotion: true });
+    expect(document.documentElement.style.colorScheme).toBe('light');
     expect(document.documentElement.dataset['textSize']).toBe('extra-large');
     expect(document.documentElement.dataset['colourAssist']).toBe('on');
     expect(document.documentElement.dataset['motion']).toBe('reduced');
   });
 
   it('reads matchMedia safely when unavailable or mocked', () => {
-    expect(getSystemPrefersDark()).toBe(false);
     expect(getSystemReducedMotion()).toBe(false);
   });
 });

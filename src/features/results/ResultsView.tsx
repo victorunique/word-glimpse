@@ -1,4 +1,5 @@
 import { useState, type ReactElement } from 'react';
+import celebrationBadgeUrl from '../../assets/illustrations/celebration-badge.svg';
 import { useGameStore } from '../../app/store/game-store';
 import { formatBritishDate } from '../../domain/daily/calendar-date';
 import {
@@ -129,6 +130,27 @@ function ResultsActions({
   );
 }
 
+function ResultsHeader({
+  themeLabel, attempt, targetCount, score, bestText,
+}: {
+  readonly themeLabel: string;
+  readonly attempt: AttemptState;
+  readonly targetCount: number;
+  readonly score: number | undefined;
+  readonly bestText: string | null;
+}): ReactElement {
+  return (
+    <div className="flex items-center gap-4">
+      <img src={celebrationBadgeUrl} alt="" aria-hidden="true" className="h-16 w-16 shrink-0" />
+      <div>
+        <p className="text-sm font-bold uppercase tracking-wider" style={{ color: 'var(--action-bg)' }}>{outcomeHeading(attempt.outcome, attempt.mode)}</p>
+        <h1 id="results-heading" className="mt-1 text-3xl sm:text-4xl">{themeLabel}</h1>
+        <ResultMetrics attempt={attempt} targetCount={targetCount} score={score} bestText={bestText} />
+      </div>
+    </div>
+  );
+}
+
 export function ResultsView({ themeLabel, snapshot, attempt, onPlayAgain, onNewGame, onOpenDaily, onHome }: ResultsViewProps): ReactElement {
   const { results, lastResult, dailyRecords, creditedDates, todayDateKey } = useGameStore();
   const [selectedWord, setSelectedWord] = useState<TargetWord | null>(null);
@@ -139,11 +161,7 @@ export function ResultsView({ themeLabel, snapshot, attempt, onPlayAgain, onNewG
   const dailyRec = dailyKey ? dailyRecords[dailyKey] : undefined;
   return (
     <section aria-labelledby="results-heading" className="wg-card mx-auto flex max-w-2xl flex-col gap-5 p-6">
-      <div>
-        <p className="text-sm font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>{outcomeHeading(attempt.outcome, attempt.mode)}</p>
-        <h1 id="results-heading" className="mt-1 text-3xl sm:text-4xl">{themeLabel}</h1>
-        <ResultMetrics attempt={attempt} targetCount={snapshot.targets.length} score={lastResult?.score} bestText={bestText} />
-      </div>
+      <ResultsHeader themeLabel={themeLabel} attempt={attempt} targetCount={snapshot.targets.length} score={lastResult?.score} bestText={bestText} />
       {dailyRec && snapshot.spec.dateKey && <DailySummaryBox record={dailyRec} dateKey={snapshot.spec.dateKey} streak={computeDailyStreak(creditedDates, todayDateKey)} />}
       <SharePanel themeLabel={themeLabel} snapshot={snapshot} attempt={attempt} score={lastResult?.score} />
       <div>

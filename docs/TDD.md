@@ -41,7 +41,7 @@
 
 - `styles/tokens.css` 维护语义变量与深浅两套值。Tailwind 主题别名引用同一组 CSS 变量。业务组件禁止硬编码品牌色、为深浅主题复制布局或在 JavaScript 中再维护断点表。
 - 映射示例为 `--surface-page`、`--surface-card`、`--text-primary`、`--text-muted`、`--action-bg`、`--action-fg`、`--control-border`、`--divider`、`--focus-ring` 和 `--path-1` 至 `--path-7`。棋盘组件只读取语义变量，成绩图渲染时从同一已解析主题获取颜色。
-- 启动前读取经校验的外观镜像。偏好为 system 时根据系统明暗解析，手动 light 或 dark 优先。将有效值写入根元素 data-theme 和 color-scheme，避免首帧闪烁。只有 system 跟随系统变化。根元素另设 data-text-size、data-colour-assist、data-motion。系统或用户任一要求减少动效即生效。
+- 启动前读取经校验的偏好镜像。全站固定使用 Sunburst Pop 单一明亮主题（`color-scheme: light`），根元素设置 `data-text-size`、`data-colour-assist`、`data-motion`，避免首帧闪烁。系统或用户任一要求减少动效即生效。
 - IndexedDB 的偏好记录为准，LocalStorage 只镜像首屏需要的字段。提交成功后同步镜像并广播，恢复失败不改镜像。读不到持久化数据时回退系统主题和标准字号。外观更新不得改变 puzzleId、attemptId 或重新挂载游戏。
 
 ### 1.3 字体与插画

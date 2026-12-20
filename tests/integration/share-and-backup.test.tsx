@@ -13,7 +13,7 @@ import { DEFAULT_PREFERENCES } from '../../src/domain/preferences/preferences';
 describe('SharePanel, BackupRestorePanel, and Offline Readiness integration', () => {
   beforeEach(() => {
     window.location.hash = '';
-    usePreferencesStore.getState().setAppearance('system');
+    usePreferencesStore.getState().setTextSize('standard');
     useLearningStore.setState({ hydrated: true, customLists: [], bookmarks: [] });
     useGameStore.setState({
       hydrated: true,
@@ -62,7 +62,7 @@ describe('SharePanel, BackupRestorePanel, and Offline Readiness integration', ()
     // Valid backup -> preview dialog -> confirm Replace data
     const validDoc = createBackupDocument(
       {
-        preferences: { ...DEFAULT_PREFERENCES, appearance: 'dark' },
+        preferences: { ...DEFAULT_PREFERENCES, textSize: 'large' },
         profileMeta: { lastNormalDifficulty: 'hard', onboardingDismissed: true },
         normalSave: null,
         results: [],
@@ -78,7 +78,7 @@ describe('SharePanel, BackupRestorePanel, and Offline Readiness integration', ()
     await waitFor(() => { expect(screen.getByRole('dialog', { name: /replace local data/i })).toBeInTheDocument(); });
     await user.click(screen.getByRole('button', { name: 'Replace data' }));
     await waitFor(() => { expect(screen.getByText('Backup restored.')).toBeInTheDocument(); });
-    expect(usePreferencesStore.getState().preferences.appearance).toBe('dark');
+    expect(usePreferencesStore.getState().preferences.textSize).toBe('large');
     expect(useGameStore.getState().creditedDates).toEqual(['2026-12-17']);
   });
 

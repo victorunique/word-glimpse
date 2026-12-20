@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <rect width="360" height="220" fill="var(--surface-tint)" />
-  <path d="M0 165 Q120 120 240 158 T360 140 L360 220 L0 220 Z" fill="var(--path-6)" opacity="0.5" />
-  <circle cx="96" cy="138" r="14" fill="var(--path-4)" opacity="0.7" />
-  <circle cx="128" cy="148" r="10" fill="var(--path-5)" opacity="0.75" />
-  <path d="M240 190 C252 152 276 128 308 118 C292 150 278 174 260 196 Z" fill="var(--action-bg)" opacity="0.35" />
-</svg>

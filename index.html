@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en-GB" data-theme="light" data-text-size="standard" data-colour-assist="off" data-motion="normal">
+<html lang="en-GB" data-text-size="standard" data-colour-assist="off" data-motion="normal">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>WordGlimpse</title>
     <meta name="description" content="A British English word search game playable offline with daily challenges and personal word lists." />
-    <meta name="theme-color" content="#216449" />
+    <meta name="theme-color" content="#5B4BFF" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
     <script>
@@ -13,14 +13,10 @@
         try {
           var raw = window.localStorage.getItem('wordglimpse.preferences.v1');
           var prefs = raw ? JSON.parse(raw) : {};
-          var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
           var sysReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          var app = prefs.appearance === 'light' || prefs.appearance === 'dark' ? prefs.appearance : 'system';
-          var theme = app === 'system' ? (sysDark ? 'dark' : 'light') : app;
           var size = prefs.textSize === 'large' || prefs.textSize === 'extra-large' ? prefs.textSize : 'standard';
           var root = document.documentElement;
-          root.dataset.theme = theme;
-          root.style.colorScheme = theme;
+          root.style.colorScheme = 'light';
           root.dataset.textSize = size;
           root.dataset.colourAssist = prefs.colourAssist === true ? 'on' : 'off';
           root.dataset.motion = prefs.reducedMotion === true || sysReduced ? 'reduced' : 'normal';

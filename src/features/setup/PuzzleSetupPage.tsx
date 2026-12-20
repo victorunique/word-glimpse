@@ -63,11 +63,14 @@ function DifficultyPicker({ selected, onSelect }: { readonly selected: Difficult
   );
 }
 
-function ThemeOption({ name, count, active, onClick }: { readonly name: string; readonly count: number; readonly active: boolean; readonly onClick: () => void }): ReactElement {
+function ThemeOption({ name, category, count, active, onClick }: { readonly name: string; readonly category: string; readonly count: number; readonly active: boolean; readonly onClick: () => void }): ReactElement {
   return (
-    <button type="button" aria-pressed={active} onClick={onClick} className="wg-btn-secondary flex items-center justify-between px-4 text-left text-sm" style={active ? { backgroundColor: 'var(--surface-tint)' } : undefined}>
-      <span>{name}</span>
-      <span className="text-xs" style={{ color: 'var(--text-muted)' }}>{count} words</span>
+    <button type="button" aria-pressed={active} onClick={onClick} className="wg-btn-secondary flex items-center justify-between gap-2 px-4 py-2 text-left text-sm" style={active ? { backgroundColor: 'var(--surface-tint)', borderColor: 'var(--action-bg)' } : undefined}>
+      <span className="flex flex-col">
+        <span>{name}</span>
+        <span className="text-xs font-normal" style={{ color: 'var(--text-muted)' }}>{category}</span>
+      </span>
+      <span className="wg-badge shrink-0 px-2 py-0.5 text-xs" style={{ backgroundColor: 'var(--surface-warm)', color: 'var(--accent-amber-ink)' }}>{count}</span>
     </button>
   );
 }
@@ -83,7 +86,7 @@ function ThemeGrid({ selectedIds, onToggle, onSelectRandom }: { readonly selecte
           Random Theme
         </button>
         {themes.map((t) => (
-          <ThemeOption key={t.themeId} name={t.name} count={t.lexemeIds.length} active={selectedIds.includes(t.themeId)} onClick={() => { onToggle(t.themeId); }} />
+          <ThemeOption key={t.themeId} name={t.name} category={t.category} count={t.lexemeIds.length} active={selectedIds.includes(t.themeId)} onClick={() => { onToggle(t.themeId); }} />
         ))}
       </div>
     </fieldset>

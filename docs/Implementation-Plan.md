@@ -4,7 +4,7 @@
 
 [产品需求](PRD.md)　·　[技术设计](TDD.md)　·　[界面与交互](UI-UX-Design.md)　·　**实施与验收**
 
-**当前进度** P0、P1（含 C1）、P2、P3（含 C2）、P4、P5（含 C3）、P6、P7、P8（含 C4 `1.0.0-c4` 50 主题 / 7,324 词条）与 **P9（10,000 局压测、14 视口与断点 +/-1px 矩阵、键盘无障碍、英文 Help/FAQ 与 1.0 GA 根目录 README）**已全部完成并通过全套质量门禁。准备进入最终的 P10 生产发布（确认 GitHub 仓库、自定义域名与 Cloudflare Pages `main` 推送及线上冒烟）。
+**当前进度** 全部阶段 **P0-P10（含 C1-C4 `1.0.0-c4` 50 主题 / 7,324 词条）**已全部完成并通过全套质量门禁与线上生产冒烟验收。**WordGlimpse 1.0 GA (`v1.0.0`)** 已正式部署至 `https://word.maxithome.com`。
 
 项目只安排一次对外发布。阶段产物用于内部验收，全部需求、内容和质量标准达标后才推送生产分支。没有另行发布的试验版。当前优先事项是复核 Garden Light 实际渲染，并确认词库能持续提供符合英式英语要求的学习材料。
 
@@ -134,9 +134,9 @@
 ### P10 · 生产发布
 
 - [x] 确认 GitHub 目标仓库及可见性、自定义域名、Cloudflare Pages 生产分支 main、构建命令、输出目录、HTTPS 和缓存配置。确保没有 Analytics。（仓库：`https://github.com/victorunique/word-glimpse.git`，自定义域名：`word.maxithome.com`，生产分支：`main`，构建命令：`pnpm run build:pages`，输出目录：`dist`，`public/_headers` 与 `public/_redirects` 已就绪，按用户要求不启用 GitHub Actions，Cloudflare Web Analytics 保持关闭。）
-- [ ] 在最终提交上完成本地全套检查与生产预览，记录提交哈希。核对之后没有未测修改。准备首次发布的维护页和后续回退步骤。
-- [ ] 测试通过后直接推送 main，由 Cloudflare 自动部署。GitHub Actions 复验。核对线上提交、正式域名、深链刷新、安装提示及缓存更新。
-- [ ] 冒烟测试今日题、分享、离线、恢复和外部词典失败回退。记录 v1.0.0 对应提交及部署结果。首次部署故障使用预备维护方案，后续可回到先前成功部署并同步修复 main。
+- [x] 在最终提交上完成本地全套检查与生产预览，记录提交哈希。核对之后没有未测修改。准备首次发布的维护页和后续回退步骤。（最终提交 `193dfd88eba7d74efd925c5ad2287e57cf92bc72` / 标签 `v1.0.0` 已在推送前通过 `check:all`、`build:pages` 与三引擎 42/42 E2E；`dist/` 无 docs/README/tests 泄漏。）
+- [x] 测试通过后直接推送 main，由 Cloudflare 自动部署。核对线上提交、正式域名、深链刷新、安装提示及缓存更新。（已推送至 `https://github.com/victorunique/word-glimpse.git` `main` 与 `v1.0.0`，按用户要求不启用 GitHub Actions；Cloudflare Pages 自动构建部署至 `https://word.maxithome.com`，核验 HTTP/2、HSTS、安全响应头、`/sw.js` 与 `/precache-manifest.json` 禁用缓存、`/assets/*` `immutable` 与 `/play#p=...` 分享深链。）
+- [x] 冒烟测试今日题、分享、离线、恢复和外部词典失败回退。记录 v1.0.0 对应提交及部署结果。首次部署故障使用预备维护方案，后续可回到先前成功部署并同步修复 main。（2026-12-18 线上 Playwright 三引擎冒烟全通过：今日挑战、`/play#p=...` 分享深链、Service Worker `Offline ready` 与断网冷重载、Backup/Restore UI、外部词典失败回退 `"Couldn't look up this word."`、零控制台错误、零第三方分析请求。）
 
 ## 4. 发布前必须覆盖的端到端用例
 
@@ -225,4 +225,4 @@
 | 核心质量 | 已验证（2026-12-17） | ESLint 0 错误/0 警告，TypeScript strict 0 错误；单元测试 121/121 通过（`domain/**` 行 >= 95% / 分支 >= 90%，全局行 >= 90% / 分支 >= 85%）；StrykerJS 变异分 88.13%（2,359 mutants）；V04 10,000 局压测 10,000/10,000 通过（2,378ms，0 失败，0 保底种子，`reports/stress-10k.json`）；Playwright 覆盖 T01-T26 三引擎 42/42 全通过 |
 | 平台质量 | 引擎模拟已验证（2026-12-17） | Chromium / Firefox / WebKit 三引擎完整验证 14 视口（320..2560）+ 8 断点 +/-1px、键盘/读屏/色觉辅助/低动效、离线清单与 SW（V02/V03/V05），0 控制台错误；未验证项：真实物理移动设备手势/系统语音及线上 HTTPS 域名实时 Lighthouse（留待 P10 上线核验） |
 | 发布目标 | 已确认（2026-12-18） | 仓库：`https://github.com/victorunique/word-glimpse.git`（无 GitHub Actions）；生产自定义域名：`https://word.maxithome.com`；Cloudflare Pages 分支 `main`、构建命令 `pnpm run build:pages`、输出目录 `dist`、`NODE_VERSION=22`、关闭 Web Analytics；首发应急方案：暂切自定义域名或切静态维护页并修复 `main` |
-| 上线核对 | 未部署 | main 提交、构建 ID、v1.0.0、V06、线上冒烟结果、可回退目标（P10 执行） |
+| 上线核对 | 已上线验证（2026-12-18） | `main` 提交 `193dfd88eba7d74efd925c5ad2287e57cf92bc72`、标签 `v1.0.0`、线上域名 `https://word.maxithome.com`、`precache-manifest.json` `1.0.0-17`（21 项资源）；Chromium/Firefox/WebKit 线上冒烟全通过（今日题、`/play#p=...` 深链、SW `Offline ready` + 断网冷重载、Backup UI、词典失败回退、零控制台错误、零第三方分析请求）；可回退目标：Cloudflare Pages Deployments 历史版本或首发静态维护方案 |

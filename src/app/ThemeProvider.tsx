@@ -12,15 +12,12 @@ export function ThemeProvider({ children }: ThemeProviderProps): ReactElement {
     if (typeof window.matchMedia !== 'function') {
       return undefined;
     }
-    const darkMq = window.matchMedia('(prefers-color-scheme: dark)');
     const motionMq = window.matchMedia('(prefers-reduced-motion: reduce)');
     const onChange = (): void => {
-      syncSystemMedia(darkMq.matches, motionMq.matches);
+      syncSystemMedia(motionMq.matches);
     };
-    darkMq.addEventListener('change', onChange);
     motionMq.addEventListener('change', onChange);
     return () => {
-      darkMq.removeEventListener('change', onChange);
       motionMq.removeEventListener('change', onChange);
     };
   }, [syncSystemMedia]);

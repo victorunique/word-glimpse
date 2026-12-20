@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="food-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5E7E" />
+      <stop offset="55%" stop-color="#FB923C" />
+      <stop offset="100%" stop-color="#FBBF24" />
+    </linearGradient>
+  </defs>
+  <rect width="420" height="280" fill="url(#food-bg)" />
+  <circle cx="72" cy="56" r="54" fill="#FFFFFF" opacity="0.16" />
+  <circle cx="356" cy="214" r="68" fill="#FFFFFF" opacity="0.14" />
+
+  <!-- Table surface -->
+  <rect x="0" y="206" width="420" height="74" fill="#FFFBF2" opacity="0.28" />
+
+  <!-- Playful teacup -->
+  <g transform="translate(126 98)">
+    <path d="M132 26 C158 26 164 66 132 72" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" />
+    <path d="M16 14 H134 V64 C134 98 106 116 75 116 C44 116 16 98 16 64 Z" fill="#FFFFFF" />
+    <rect x="34" y="42" width="82" height="16" rx="8" fill="#5B4BFF" />
+    <ellipse cx="75" cy="122" rx="76" ry="12" fill="#FFF2D9" />
+    <!-- Steam swirls -->
+    <path d="M52 -6 Q42 -22 54 -36" fill="none" stroke="#FFFBF2" stroke-width="6" stroke-linecap="round" opacity="0.85" />
+    <path d="M78 -10 Q68 -28 80 -42" fill="none" stroke="#FFFBF2" stroke-width="6" stroke-linecap="round" opacity="0.85" />
+    <path d="M104 -4 Q94 -20 106 -34" fill="none" stroke="#FFFBF2" stroke-width="6" stroke-linecap="round" opacity="0.85" />
+  </g>
+
+  <!-- Berries & garnish -->
+  <circle cx="84" cy="196" r="18" fill="#5B4BFF" />
+  <circle cx="106" cy="204" r="14" fill="#312E81" />
+  <circle cx="322" cy="188" r="22" fill="#6EE7B7" />
+  <circle cx="348" cy="198" r="16" fill="#0EA5A4" />
+
+  <!-- Sparkles -->
+  <path d="M326 60 L331 70 L341 75 L331 80 L326 90 L321 80 L311 75 L321 70 Z" fill="#FFFBF2" />
+  <path d="M78 122 L81 128 L87 131 L81 134 L78 140 L75 134 L69 131 L75 128 Z" fill="#FDE047" />
+</svg>

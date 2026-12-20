@@ -1,9 +1,7 @@
 import {
   DEFAULT_PREFERENCES,
   parsePreferencesMirror,
-  resolveEffectiveTheme,
   resolveReducedMotion,
-  type EffectiveTheme,
   type UserPreferences,
 } from '../domain/preferences/preferences';
 
@@ -26,13 +24,6 @@ export function writePreferencesMirror(prefs: UserPreferences): boolean {
   }
 }
 
-export function getSystemPrefersDark(): boolean {
-  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
-    return false;
-  }
-  return window.matchMedia('(prefers-color-scheme: dark)').matches;
-}
-
 export function getSystemReducedMotion(): boolean {
   if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
     return false;
@@ -42,16 +33,13 @@ export function getSystemReducedMotion(): boolean {
 
 export function applyRootThemeAttributes(
   prefs: UserPreferences,
-  systemDark: boolean,
   systemReduced: boolean,
-): { effectiveTheme: EffectiveTheme; effectiveReducedMotion: boolean } {
-  const effectiveTheme = resolveEffectiveTheme(prefs.appearance, systemDark);
+): { effectiveReducedMotion: boolean } {
   const effectiveReducedMotion = resolveReducedMotion(prefs.reducedMotion, systemReduced);
   const root = document.documentElement;
-  root.dataset['theme'] = effectiveTheme;
-  root.style.colorScheme = effectiveTheme;
+  root.style.colorScheme = 'light';
   root.dataset['textSize'] = prefs.textSize;
   root.dataset['colourAssist'] = prefs.colourAssist ? 'on' : 'off';
   root.dataset['motion'] = effectiveReducedMotion ? 'reduced' : 'normal';
-  return { effectiveTheme, effectiveReducedMotion };
+  return { effectiveReducedMotion };
 }

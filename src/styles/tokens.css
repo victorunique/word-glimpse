@@ -1,56 +1,48 @@
-:root,
-[data-theme='light'] {
-  color-scheme: light;
-  --surface-page: #f6f9f2;
-  --surface-card: #fffffb;
-  --text-primary: #153e32;
-  --text-muted: #516b60;
-  --action-bg: #216449;
-  --action-fg: #ffffff;
-  --surface-tint: #e1efdf;
-  --divider: #d7e3d8;
-  --control-border: #516b60;
-  --focus-ring: #bc6000;
-  --danger: #9a3428;
-
-  --path-1: #9cdc9c;
-  --path-2: #ffbe95;
-  --path-3: #a9d8ec;
-  --path-4: #e5b7df;
-  --path-5: #ffdc78;
-  --path-6: #a0e3c9;
-  --path-7: #ccbcee;
-}
-
-[data-theme='dark'] {
-  color-scheme: dark;
-  --surface-page: #10251f;
-  --surface-card: #19352c;
-  --text-primary: #eef7ea;
-  --text-muted: #b4cbbf;
-  --action-bg: #a9dfae;
-  --action-fg: #102a23;
-  --surface-tint: #27483b;
-  --divider: #36544a;
-  --control-border: #b4cbbf;
-  --focus-ring: #ffcc74;
-  --danger: #ffb5ab;
-
-  --path-1: #396650;
-  --path-2: #784935;
-  --path-3: #275d70;
-  --path-4: #684667;
-  --path-5: #6c572c;
-  --path-6: #245f54;
-  --path-7: #514f77;
-}
-
 :root {
-  --font-display: 'Fraunces', Georgia, serif;
+  color-scheme: light;
+
+  /* Sunburst Pop: Single unified lively theme for teens & adults */
+  --surface-page: #fffbf2;
+  --surface-card: #ffffff;
+  --surface-tint: #f3eeff;
+  --surface-warm: #fff2d9;
+  --surface-teal: #e6faf8;
+  --surface-coral: #fff0f3;
+
+  --text-primary: #1e1b4b;
+  --text-muted: #5b567d;
+
+  --action-bg: #5b4bff;
+  --action-bg-hover: #4a3ae8;
+  --action-shadow: #3b2cc4;
+  --action-fg: #ffffff;
+
+  --accent-coral: #ff5e7e;
+  --accent-amber: #ffb800;
+  --accent-amber-ink: #8a5600;
+  --accent-teal: #0ea5a4;
+  --accent-teal-ink: #0f6e6d;
+
+  --divider: #e6e0f2;
+  --control-border: #c9c1e0;
+  --focus-ring: #ff6b00;
+  --danger: #e11d48;
+
+  /* 7 Vibrant WCAG-legible highlighter path colours */
+  --path-1: #6ee7b7;
+  --path-2: #fdba74;
+  --path-3: #7dd3fc;
+  --path-4: #f9a8d4;
+  --path-5: #fde047;
+  --path-6: #c4b5fd;
+  --path-7: #fda4af;
+
+  --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
   --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
   --font-scale: 1;
-  --radius-card: 22px;
-  --radius-control: 12px;
+  --radius-card: 24px;
+  --radius-control: 14px;
+  --shadow-card: 0 8px 24px -10px rgba(30, 27, 75, 0.1), 0 2px 6px -2px rgba(91, 75, 255, 0.06);
 }
 
 [data-text-size='large'] {

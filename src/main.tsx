@@ -1,6 +1,9 @@
 import '@fontsource/dm-sans/400.css';
+import '@fontsource/dm-sans/500.css';
 import '@fontsource/dm-sans/700.css';
-import '@fontsource/fraunces/700.css';
+import '@fontsource/outfit/600.css';
+import '@fontsource/outfit/700.css';
+import '@fontsource/outfit/800.css';
 import './styles/base.css';
 
 import { StrictMode } from 'react';

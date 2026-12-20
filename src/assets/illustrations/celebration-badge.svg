@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" aria-hidden="true">
+  <defs>
+    <linearGradient id="trophy-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF2D9" />
+      <stop offset="100%" stop-color="#F3EEFF" />
+    </linearGradient>
+    <linearGradient id="trophy-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="56" fill="url(#trophy-bg)" stroke="#E6E0F2" stroke-width="3" />
+  <!-- Confetti dots -->
+  <circle cx="24" cy="30" r="5" fill="#FF5E7E" />
+  <circle cx="96" cy="34" r="4.5" fill="#5B4BFF" />
+  <circle cx="92" cy="86" r="5" fill="#0EA5A4" />
+  <circle cx="28" cy="84" r="4" fill="#FFB800" />
+  <!-- Trophy cup -->
+  <path d="M38 34 H82 V56 C82 70 72 80 60 80 C48 80 38 70 38 56 Z" fill="url(#trophy-gold)" />
+  <path d="M38 40 H28 C28 54 32 60 39 60" fill="none" stroke="#F59E0B" stroke-width="5" stroke-linecap="round" />
+  <path d="M82 40 H92 C92 54 88 60 81 60" fill="none" stroke="#F59E0B" stroke-width="5" stroke-linecap="round" />
+  <rect x="54" y="78" width="12" height="14" rx="3" fill="#D97706" />
+  <rect x="42" y="90" width="36" height="9" rx="4.5" fill="#5B4BFF" />
+  <!-- Star in center -->
+  <path d="M60 44 L63 52 L71 52 L65 57 L67 65 L60 60 L53 65 L55 57 L49 52 L57 52 Z" fill="#FFFBF2" />
+</svg>

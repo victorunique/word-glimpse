@@ -34,8 +34,8 @@ function PathSegment({ start, end, stroke, dash, opacity }: SegmentProps): React
   const y2 = end.row + 0.5;
   return (
     <g>
-      <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="var(--text-primary)" strokeOpacity={0.22} strokeWidth={0.78} strokeLinecap="round" />
-      <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={stroke} strokeOpacity={opacity} strokeWidth={0.68} strokeLinecap="round" strokeDasharray={dash} />
+      <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="#1E1B4B" strokeOpacity={0.14} strokeWidth={0.8} strokeLinecap="round" />
+      <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={stroke} strokeOpacity={opacity} strokeWidth={0.72} strokeLinecap="round" strokeDasharray={dash} />
     </g>
   );
 }
@@ -45,10 +45,10 @@ function HintCircle({ hint }: { readonly hint: HintMarker }): ReactElement {
     <circle
       cx={hint.cell.col + 0.5}
       cy={hint.cell.row + 0.5}
-      r={0.42}
-      fill="var(--surface-tint)"
-      stroke="var(--focus-ring)"
-      strokeWidth={0.09}
+      r={0.43}
+      fill="var(--surface-warm)"
+      stroke="var(--accent-amber)"
+      strokeWidth={0.1}
       strokeDasharray="0.16 0.1"
     />
   );

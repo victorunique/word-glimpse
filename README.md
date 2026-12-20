@@ -4,7 +4,7 @@ WordGlimpse is a pure-frontend British English word search game built for casual
 
 ## Background
 
-WordGlimpse follows the **GL-01 Garden Light** design baseline: calm botanical aesthetics, high-contrast typography in both light and dark modes, responsive boards down to 320px viewports, 50 curated British English themes (7,324 unique lexemes), Daily Challenges with a 30-day historical calendar, Custom Word Lists, optional English study cards, spoiler-free sharing, and full local Backup & Restore.
+WordGlimpse follows the **SP-01 Sunburst Pop** single-theme design system: a vibrant, playful daylight palette tailored for teens and adults (no dark/light mode split), modern geometric typography (`Outfit` + `DM Sans`), category-matched flat vector illustrations, multi-hue highlighter paths, responsive boards down to 320px viewports, 50 curated British English themes (7,324 unique lexemes), Daily Challenges with a 30-day historical calendar, Custom Word Lists, optional English study cards, spoiler-free sharing, and full local Backup & Restore.
 
 ## Key Features
 
@@ -23,7 +23,7 @@ WordGlimpse follows the **GL-01 Garden Light** design baseline: calm botanical a
 - `src/workers/`: Dedicated Web Worker (`generator.worker.ts`) for non-blocking puzzle generation with request cancellation.
 - `src/app/`: Application shell, `ThemeProvider`, shared puzzle launcher, and Zustand stores (`preferences-store`, `game-store`, `learning-store`).
 - `src/features/`: Feature views (Home, Daily Calendar, Themes Setup, Board & Hint/Reveal UI, Results & Share, Custom Word Lists, Word Card & Vocabulary, Statistics, Settings & Backup/Restore, Onboarding & Help/FAQ).
-- `src/styles/` & `src/assets/`: Semantic CSS custom properties (`tokens.css`), Tailwind CSS v4 base styles, self-hosted SIL OFL 1.1 WOFF2 fonts (`Fraunces` & `DM Sans`), script-free SVG illustrations, and `c4-themes.json`.
+- `src/styles/` & `src/assets/`: Semantic CSS custom properties (`tokens.css`) for the unified Sunburst Pop theme, Tailwind CSS v4 base styles, self-hosted SIL OFL 1.1 WOFF2 fonts (`Outfit` & `DM Sans`), category-matched script-free SVG illustrations, and `c4-themes.json`.
 - `scripts/`: Content/schedule validator (`validate-content.ts`), SVG safety validator (`validate-assets.ts`), and 10,000-puzzle independent solver stress test (`stress-test-10k.ts`).
 
 ## Design Principles

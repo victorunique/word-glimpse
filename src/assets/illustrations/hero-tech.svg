@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="tech-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5B4BFF" />
+      <stop offset="55%" stop-color="#7C5CFF" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+    <linearGradient id="tech-screen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E1B4B" />
+      <stop offset="100%" stop-color="#312E81" />
+    </linearGradient>
+  </defs>
+  <rect width="420" height="280" fill="url(#tech-bg)" />
+  <circle cx="355" cy="48" r="76" fill="#FFFFFF" opacity="0.12" />
+  <circle cx="52" cy="238" r="64" fill="#FDE047" opacity="0.22" />
+  <circle cx="370" cy="230" r="42" fill="#FF5E7E" opacity="0.28" />
+
+  <!-- Subtle dot grid -->
+  <g fill="#FFFFFF" opacity="0.28">
+    <circle cx="36" cy="36" r="3" /><circle cx="56" cy="36" r="3" /><circle cx="76" cy="36" r="3" />
+    <circle cx="36" cy="56" r="3" /><circle cx="56" cy="56" r="3" /><circle cx="76" cy="56" r="3" />
+    <circle cx="342" cy="242" r="3" /><circle cx="362" cy="242" r="3" /><circle cx="382" cy="242" r="3" />
+  </g>
+
+  <!-- Retro-modern computer monitor -->
+  <rect x="92" y="54" width="212" height="148" rx="22" fill="#FFFFFF" />
+  <rect x="106" y="68" width="184" height="106" rx="14" fill="url(#tech-screen)" />
+  <rect x="174" y="202" width="48" height="22" rx="6" fill="#E0E7FF" />
+  <rect x="144" y="218" width="108" height="14" rx="7" fill="#FFFFFF" />
+
+  <!-- Code & word highlight bars on screen -->
+  <rect x="122" y="86" width="54" height="14" rx="7" fill="#6EE7B7" />
+  <rect x="184" y="86" width="76" height="14" rx="7" fill="#FDE047" />
+  <rect x="122" y="110" width="96" height="14" rx="7" fill="#7DD3FC" />
+  <rect x="226" y="110" width="42" height="14" rx="7" fill="#F9A8D4" />
+  <rect x="122" y="134" width="68" height="14" rx="7" fill="#C4B5FD" />
+  <rect x="198" y="134" width="52" height="14" rx="7" fill="#FDBA74" />
+
+  <!-- Floating letter tiles -->
+  <g transform="translate(46 92) rotate(-10)">
+    <rect width="46" height="46" rx="12" fill="#FFB800" />
+    <rect x="3" y="3" width="40" height="40" rx="10" fill="#FFFBF2" />
+    <text x="23" y="31" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="800" fill="#1E1B4B">A</text>
+  </g>
+  <g transform="translate(318 76) rotate(12)">
+    <rect width="50" height="50" rx="14" fill="#FF5E7E" />
+    <rect x="3" y="3" width="44" height="44" rx="11" fill="#FFFBF2" />
+    <text x="25" y="34" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="800" fill="#5B4BFF">I</text>
+  </g>
+  <g transform="translate(312 166) rotate(-7)">
+    <rect width="44" height="44" rx="12" fill="#0EA5A4" />
+    <rect x="3" y="3" width="38" height="38" rx="9" fill="#FFFBF2" />
+    <text x="22" y="30" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="800" fill="#0F6E6D">W</text>
+  </g>
+
+  <!-- Sparkle stars -->
+  <path d="M98 34 L103 44 L113 49 L103 54 L98 64 L93 54 L83 49 L93 44 Z" fill="#FDE047" />
+  <path d="M352 142 L355 148 L361 151 L355 154 L352 160 L349 154 L343 151 L349 148 Z" fill="#FFFFFF" />
+</svg>

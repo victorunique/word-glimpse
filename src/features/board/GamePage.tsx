@@ -44,6 +44,33 @@ function formatTimerLabel(mode: GameMode, elapsedMs: number, limitMs: number | u
   return `Time ${formatDuration(elapsedMs)}`;
 }
 
+function ToolbarTitle({
+  themeLabel, difficultyLabel, dailyDateKey, timerLabel,
+}: {
+  readonly themeLabel: string;
+  readonly difficultyLabel: string;
+  readonly dailyDateKey: string | undefined;
+  readonly timerLabel: string | null;
+}): ReactElement {
+  return (
+    <div className="flex flex-col gap-1">
+      {dailyDateKey && (
+        <span className="wg-badge w-fit px-2.5 py-0.5 text-xs uppercase tracking-wider" style={{ backgroundColor: 'var(--surface-warm)', color: 'var(--accent-amber-ink)' }}>
+          Daily Challenge · {formatBritishDate(dailyDateKey, true)}
+        </span>
+      )}
+      <div className="flex flex-wrap items-center gap-2.5">
+        <h1 className="text-2xl sm:text-3xl">{themeLabel} · {difficultyLabel}</h1>
+        {timerLabel && (
+          <span className="wg-badge wg-tabular px-3 py-1 text-xs" style={{ backgroundColor: 'var(--surface-tint)', color: 'var(--action-bg)' }}>
+            {timerLabel}
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}
+
 function GameToolbar({
   themeLabel, difficultyLabel, dailyDateKey, mode, elapsedMs, limitMs, hintsUsed, paused,
   onOpenHint, onPauseToggle, onOpenReveal, onRestart, onNewGame,
@@ -53,14 +80,10 @@ function GameToolbar({
   const quota = getHintQuota(mode);
   const hintBtnLabel = quota === null ? 'Hint' : `Hint (${String(Math.max(0, quota - hintsUsed))})`;
   return (
-    <div className="flex flex-wrap items-center justify-between gap-2">
-      <div>
-        {dailyDateKey && <p className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>Daily Challenge · {formatBritishDate(dailyDateKey, true)}</p>}
-        <h1 className="text-2xl sm:text-3xl">{themeLabel} · {difficultyLabel}</h1>
-        {timerLabel && <p className="wg-tabular text-sm font-bold" style={{ color: 'var(--text-muted)' }}>{timerLabel}</p>}
-      </div>
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <ToolbarTitle themeLabel={themeLabel} difficultyLabel={difficultyLabel} dailyDateKey={dailyDateKey} timerLabel={timerLabel} />
       <div className="flex flex-wrap gap-2">
-        <button type="button" disabled={paused} onClick={onOpenHint} className="wg-btn-secondary px-3 text-sm">{hintBtnLabel}</button>
+        <button type="button" disabled={paused} onClick={onOpenHint} className="wg-btn-accent px-3.5 text-sm">{hintBtnLabel}</button>
         <button type="button" onClick={onPauseToggle} className="wg-btn-secondary px-3 text-sm">{paused ? 'Resume' : 'Pause'}</button>
         <button type="button" disabled={paused} onClick={onOpenReveal} className="wg-btn-secondary px-3 text-sm">Reveal</button>
         <button type="button" onClick={onRestart} className="wg-btn-secondary px-3 text-sm">Restart</button>
@@ -125,7 +148,7 @@ export function GamePage({ onOpenSetup, onOpenDaily, onOpenHome }: GamePageProps
       <div role="status" aria-live="polite" className="min-h-[24px] text-sm font-bold" style={{ color: 'var(--action-bg)' }}>{s.statusAnnouncement ?? ''}</div>
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1.58fr_1fr]">
         <BoardViewport grid={s.snapshot.grid} foundWords={s.attempt.foundWords} hintMarkers={s.attempt.hintMarkers} paused={paused} onResume={s.resumeGame} onSubmitPath={s.selectCells} />
-        <WordList targets={s.snapshot.targets} foundGridForms={foundSet} paused={paused} onOpenWordCard={(w) => { s.pauseGame(); setCardWord(w); }} />
+        <WordList targets={s.snapshot.targets} foundWords={s.attempt.foundWords} paused={paused} onOpenWordCard={(w) => { s.pauseGame(); setCardWord(w); }} />
       </div>
       <HintMenu open={hintOpen} mode={s.attempt.mode} hintsUsed={s.attempt.hintsUsed} unfoundTargets={unfound} onRequestHint={s.useHint} onClose={() => { setHintOpen(false); }} />
       <RevealDialog open={revealOpen} mode={s.attempt.mode} dailyClassification={dailyClass} onKeepPlaying={() => { setRevealOpen(false); }} onConfirmReveal={() => { setRevealOpen(false); s.revealAnswers(); }} />

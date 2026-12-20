@@ -20,7 +20,6 @@ async function clickCell(user: ReturnType<typeof userEvent.setup>, row: number, 
 describe('AppShell, Settings & Classic Gameplay integration', () => {
   beforeEach(() => {
     window.localStorage.clear();
-    usePreferencesStore.getState().setAppearance('system');
     usePreferencesStore.getState().setTextSize('standard');
     usePreferencesStore.getState().setColourAssist(false);
     usePreferencesStore.getState().setReducedMotion(false);
@@ -48,16 +47,17 @@ describe('AppShell, Settings & Classic Gameplay integration', () => {
     });
   });
 
-  it('renders HomePage, toggles appearance, and updates Settings controls', async () => {
+  it('renders HomePage with single unified theme and updates Settings controls', async () => {
     const user = userEvent.setup();
     render(<App />);
 
     expect(screen.getByText(/daily challenge ·/i)).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: /switch to dark theme/i }));
-    expect(document.documentElement.dataset['theme']).toBe('dark');
+    expect(screen.queryByRole('button', { name: /switch to dark theme/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /switch to light theme/i })).not.toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'Settings' }));
+    expect(screen.queryByRole('group', { name: 'Appearance' })).not.toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Large' }));
     expect(document.documentElement.dataset['textSize']).toBe('large');
     await user.click(screen.getByLabelText(/colour assist/i));

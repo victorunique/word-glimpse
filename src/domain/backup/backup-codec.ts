@@ -38,7 +38,7 @@ export interface BackupSummary {
   readonly creditedDays: number;
   readonly customLists: number;
   readonly savedWords: number;
-  readonly appearance: UserPreferences['appearance'];
+  readonly textSize: UserPreferences['textSize'];
 }
 
 export type ParseBackupResult =
@@ -101,6 +101,6 @@ export function summarizeBackupPayload(payload: BackupPayload): BackupSummary {
     creditedDays: payload.creditedDates.length,
     customLists: payload.customLists.length,
     savedWords: payload.bookmarks.length,
-    appearance: payload.preferences.appearance,
+    textSize: payload.preferences.textSize,
   };
 }

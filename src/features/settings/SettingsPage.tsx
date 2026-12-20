@@ -2,17 +2,8 @@ import { useEffect, useState, type ReactElement } from 'react';
 import { pwaController, type OfflineStatus } from '../../adapters/pwa';
 import { useGameStore } from '../../app/store/game-store';
 import { usePreferencesStore } from '../../app/store/preferences-store';
-import type {
-  AppearancePreference,
-  TextSizePreference,
-} from '../../domain/preferences/preferences';
+import type { TextSizePreference } from '../../domain/preferences/preferences';
 import { BackupRestorePanel } from './BackupRestorePanel';
-
-const APPEARANCES: readonly { id: AppearancePreference; label: string }[] = [
-  { id: 'system', label: 'System' },
-  { id: 'light', label: 'Light' },
-  { id: 'dark', label: 'Dark' },
-];
 
 const TEXT_SIZES: readonly { id: TextSizePreference; label: string }[] = [
   { id: 'standard', label: 'Standard' },
@@ -41,7 +32,7 @@ function ChoiceGroup<T extends string>({ legend, options, selected, onSelect }: 
             className="wg-btn-secondary px-4 text-sm"
             style={
               selected === opt.id
-                ? { backgroundColor: 'var(--action-bg)', color: 'var(--action-fg)' }
+                ? { backgroundColor: 'var(--action-bg)', color: 'var(--action-fg)', borderColor: 'var(--action-shadow)' }
                 : undefined
             }
           >
@@ -63,9 +54,9 @@ function ToggleRow({
   readonly onChange: (next: boolean) => void;
 }): ReactElement {
   return (
-    <label className="flex min-h-[44px] items-center justify-between gap-3">
+    <label className="flex min-h-[44px] items-center justify-between gap-3 rounded-xl px-3 py-1.5" style={{ backgroundColor: 'var(--surface-tint)' }}>
       <span className="font-bold">{label}</span>
-      <input type="checkbox" checked={checked} onChange={(e) => { onChange(e.target.checked); }} />
+      <input type="checkbox" checked={checked} onChange={(e) => { onChange(e.target.checked); }} className="h-5 w-5 accent-[#5B4BFF]" />
     </label>
   );
 }
@@ -84,7 +75,7 @@ function OfflineStatusCard(): ReactElement {
   return (
     <section aria-labelledby="offline-heading" className="wg-card flex flex-col gap-3 p-5">
       <h2 id="offline-heading" className="text-xl">Offline Readiness</h2>
-      <p className="text-sm font-bold" style={{ color: status === 'ready' ? 'var(--action-bg)' : 'var(--text-muted)' }}>
+      <p className="text-sm font-bold" style={{ color: status === 'ready' ? 'var(--accent-teal-ink)' : 'var(--text-muted)' }}>
         {offlineCopy(status)}
       </p>
       <div className="flex flex-wrap gap-2">
@@ -100,7 +91,7 @@ function OfflineStatusCard(): ReactElement {
 }
 
 export function SettingsPage({ onOpenHelp }: { readonly onOpenHelp?: () => void }): ReactElement {
-  const { preferences, setAppearance, setTextSize, setColourAssist, setReducedMotion, setSound } =
+  const { preferences, setTextSize, setColourAssist, setReducedMotion, setSound } =
     usePreferencesStore();
   const reopenOnboarding = useGameStore((s) => s.reopenOnboarding);
 
@@ -108,7 +99,6 @@ export function SettingsPage({ onOpenHelp }: { readonly onOpenHelp?: () => void 
     <div className="flex max-w-2xl flex-col gap-6">
       <h1 className="text-3xl">Settings</h1>
       <section className="wg-card flex flex-col gap-4 p-5">
-        <ChoiceGroup legend="Appearance" options={APPEARANCES} selected={preferences.appearance} onSelect={setAppearance} />
         <ChoiceGroup legend="Text Size" options={TEXT_SIZES} selected={preferences.textSize} onSelect={setTextSize} />
         <div className="flex flex-col gap-2 pt-2">
           <ToggleRow label="Colour Assist (distinct line styles)" checked={preferences.colourAssist} onChange={setColourAssist} />

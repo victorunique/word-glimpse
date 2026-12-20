@@ -12,7 +12,7 @@ import { DEFAULT_PREFERENCES } from '../../../src/domain/preferences/preferences
 
 function makePayload(): BackupPayload {
   return {
-    preferences: { ...DEFAULT_PREFERENCES, appearance: 'dark' },
+    preferences: { ...DEFAULT_PREFERENCES, textSize: 'large' },
     profileMeta: { lastNormalDifficulty: 'hard', onboardingDismissed: true },
     normalSave: null,
     results: [],
@@ -33,7 +33,7 @@ describe('backup-codec pure domain', () => {
     const parsed = parseAndVerifyBackup(JSON.stringify(doc));
     expect(parsed.ok).toBe(true);
     if (parsed.ok) {
-      expect(parsed.document.payload.preferences.appearance).toBe('dark');
+      expect(parsed.document.payload.preferences.textSize).toBe('large');
       expect(parsed.document.payload.creditedDates).toEqual(['2026-12-16', '2026-12-17']);
       expect(summarizeBackupPayload(parsed.document.payload)).toEqual({
         gamesRecorded: 0,
@@ -41,7 +41,7 @@ describe('backup-codec pure domain', () => {
         creditedDays: 2,
         customLists: 0,
         savedWords: 0,
-        appearance: 'dark',
+        textSize: 'large',
       });
     }
   });

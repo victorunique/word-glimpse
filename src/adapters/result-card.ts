@@ -12,11 +12,11 @@ function resolvePalette(): CardPalette {
   const styles = typeof window !== 'undefined' ? window.getComputedStyle(document.documentElement) : null;
   const pick = (name: string, fallback: string): string => styles?.getPropertyValue(name).trim() || fallback;
   return {
-    bg: pick('--surface-page', '#F6F9F2'),
-    card: pick('--surface-card', '#FFFFFB'),
-    primary: pick('--text-primary', '#153E32'),
-    muted: pick('--text-muted', '#516B60'),
-    accent: pick('--action-bg', '#216449'),
+    bg: pick('--surface-page', '#FFFBF2'),
+    card: pick('--surface-card', '#FFFFFF'),
+    primary: pick('--text-primary', '#1E1B4B'),
+    muted: pick('--text-muted', '#5B567D'),
+    accent: pick('--action-bg', '#5B4BFF'),
   };
 }
 
@@ -29,10 +29,10 @@ function drawResultLines(ctx: CanvasRenderingContext2D, p: CardPalette, lines: r
   ctx.lineWidth = 4;
   ctx.strokeRect(36, 36, 648, 348);
   ctx.fillStyle = p.accent;
-  ctx.font = 'bold 28px Georgia, serif';
+  ctx.font = 'bold 28px Outfit, system-ui, sans-serif';
   ctx.fillText(lines[0] ?? 'WordGlimpse', 68, 102);
   ctx.fillStyle = p.primary;
-  ctx.font = 'bold 34px Georgia, serif';
+  ctx.font = 'bold 34px Outfit, system-ui, sans-serif';
   ctx.fillText(lines[1] ?? fallbackTheme, 68, 162);
   ctx.fillStyle = p.muted;
   ctx.font = 'bold 22px system-ui, sans-serif';

@@ -58,10 +58,11 @@ function CellButton({ row, col, letter, cellSize, letterFontSize, isStart, isFoc
       onKeyDown={onKeyDown}
       onFocus={onFocus}
       aria-label={`${letter}, row ${String(row + 1)}, column ${String(col + 1)}`}
-      className="relative z-10 flex items-center justify-center bg-transparent font-bold"
+      className="wg-cell-btn relative z-10 flex items-center justify-center rounded-xl bg-transparent font-extrabold"
       style={{
         width: `${String(cellSize)}px`, height: `${String(cellSize)}px`, fontSize: `${String(letterFontSize)}px`,
-        outline: isStart ? '2.5px solid var(--action-bg)' : undefined,
+        outline: isStart ? '3px solid var(--action-bg)' : undefined,
+        backgroundColor: isStart ? 'rgba(91, 75, 255, 0.14)' : undefined,
         borderRadius: isStart ? '9999px' : undefined, color: 'var(--text-primary)',
       }}
     >

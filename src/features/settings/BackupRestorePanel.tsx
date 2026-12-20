@@ -43,7 +43,7 @@ function SummaryList({ title, summary }: { readonly title: string; readonly summ
     <div className="rounded-xl p-3 text-xs" style={{ backgroundColor: 'var(--surface-tint)' }}>
       <p className="font-bold">{title}</p>
       <p>Games: {summary.gamesRecorded} · Daily: {summary.dailyRecords} · Streak days: {summary.creditedDays}</p>
-      <p>Word lists: {summary.customLists} · Saved words: {summary.savedWords} · Theme: {summary.appearance}</p>
+      <p>Word lists: {summary.customLists} · Saved words: {summary.savedWords} · Text size: {summary.textSize}</p>
     </div>
   );
 }
@@ -81,7 +81,6 @@ function readBackupFile(file: File, onText: (txt: string) => void): void {
 
 async function applyRestoredPayload(payload: BackupPayload): Promise<boolean> {
   const ok = await restoreBackupAtomically(payload);
-  usePreferencesStore.getState().setAppearance(payload.preferences.appearance);
   usePreferencesStore.getState().setTextSize(payload.preferences.textSize);
   usePreferencesStore.getState().setColourAssist(payload.preferences.colourAssist);
   usePreferencesStore.getState().setReducedMotion(payload.preferences.reducedMotion);

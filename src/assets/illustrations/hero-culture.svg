@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="culture-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7C3AED" />
+      <stop offset="55%" stop-color="#A855F7" />
+      <stop offset="100%" stop-color="#EC4899" />
+    </linearGradient>
+  </defs>
+  <rect width="420" height="280" fill="url(#culture-bg)" />
+  <circle cx="346" cy="54" r="64" fill="#FDE047" opacity="0.22" />
+  <circle cx="62" cy="224" r="58" fill="#7DD3FC" opacity="0.24" />
+
+  <!-- Open book -->
+  <g transform="translate(88 106)">
+    <path d="M122 24 C86 8 42 10 12 24 V116 C42 102 86 100 122 116 Z" fill="#FFFBF2" />
+    <path d="M122 24 C158 8 202 10 232 24 V116 C202 102 158 100 122 116 Z" fill="#F3EEFF" />
+    <rect x="30" y="44" width="66" height="8" rx="4" fill="#C4B5FD" />
+    <rect x="30" y="62" width="54" height="8" rx="4" fill="#F9A8D4" />
+    <rect x="30" y="80" width="62" height="8" rx="4" fill="#7DD3FC" />
+    <rect x="148" y="44" width="64" height="8" rx="4" fill="#5B4BFF" />
+    <rect x="148" y="62" width="52" height="8" rx="4" fill="#FFB800" />
+    <rect x="148" y="80" width="60" height="8" rx="4" fill="#6EE7B7" />
+  </g>
+
+  <!-- Musical notes & stars -->
+  <g fill="#FDE047" transform="translate(274 44)">
+    <rect x="16" y="8" width="8" height="44" rx="4" />
+    <rect x="44" y="0" width="8" height="44" rx="4" />
+    <polygon points="16,8 52,0 52,12 16,20" />
+    <ellipse cx="14" cy="52" rx="11" ry="8" />
+    <ellipse cx="42" cy="44" rx="11" ry="8" />
+  </g>
+  <path d="M114 48 L120 60 L132 66 L120 72 L114 84 L108 72 L96 66 L108 60 Z" fill="#FFFBF2" />
+  <path d="M210 34 L214 42 L222 46 L214 50 L210 58 L206 50 L198 46 L206 42 Z" fill="#6EE7B7" />
+</svg>
